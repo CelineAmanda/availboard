@@ -1,0 +1,47 @@
+<div class="page-header">
+  <h2>Employees</h2>
+  <button class="btn primary" (click)="openForm()">New Employee</button>
+</div>
+
+
+@if (employees.length) {
+  <table mat-table [dataSource]="employees" class="mat-elevation-z2" >
+    <ng-container matColumnDef="number">
+      <th mat-header-cell *matHeaderCellDef>No</th>
+      <td mat-cell *matCellDef="let emp">{{ emp.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="firstname">
+      <th mat-header-cell *matHeaderCellDef>FirstName</th>
+      <td mat-cell *matCellDef="let emp">{{ emp.firstName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="lastname">
+      <th mat-header-cell *matHeaderCellDef>LastName</th>
+      <td mat-cell *matCellDef="let emp">{{ emp.lastName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let emp">{{ emp.email }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Action</th>
+      <td mat-cell *matCellDef="let room">delete
+
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+} @else {
+  <ng-template >
+    <div class="empty">No rooms yet.</div>
+  </ng-template>
+}
+
+
+

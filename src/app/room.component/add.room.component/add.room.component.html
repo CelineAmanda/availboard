@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>Add new Room</h2>
+
+<form (ngSubmit)="save()" #roomForm="ngForm" mat-dialog-content>
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Room name</mat-label>
+    <input
+      matInput
+      type="text"
+      name="name"
+      [(ngModel)]="data.name"
+      required
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Capacity</mat-label>
+    <input
+      matInput
+      type="number"
+      name="capacity"
+      [(ngModel)]="data.capacity"
+      required
+      min="1"
+    />
+  </mat-form-field>
+
+  <div mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="roomForm.invalid">
+      Create
+    </button>
+  </div>
+</form>

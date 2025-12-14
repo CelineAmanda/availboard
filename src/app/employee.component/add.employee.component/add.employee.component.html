@@ -1,0 +1,59 @@
+<h2 mat-dialog-title>Add new Employee</h2>
+
+<form (ngSubmit)="save()" #roomForm="ngForm" mat-dialog-content>
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>First Name</mat-label>
+    <input
+      matInput
+      type="text"
+      name="firstName"
+      [(ngModel)]="data.firstName"
+      required
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Last Name</mat-label>
+    <input
+      matInput
+      type="text"
+      name="lastname"
+      [(ngModel)]="data.lastname"
+      required
+
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Email</mat-label>
+    <input
+      matInput
+      type="text"
+      name="email"
+      [(ngModel)]="data.email"
+      required
+    />
+  </mat-form-field>
+
+  <div class="w-full">
+    <button mat-stroked-button type="button" (click)="fileInput.click()">
+      Choose picture
+    </button>
+
+    <input
+      #fileInput
+      type="file"
+      accept="image/*"
+      (change)="onFileSelected($event)"
+      hidden
+    />
+  </div>
+
+  <div mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="roomForm.invalid">
+      Create
+    </button>
+  </div>
+</form>
+

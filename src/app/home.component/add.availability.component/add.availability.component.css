@@ -1,0 +1,49 @@
+
+h2[mat-dialog-title] {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+form[mat-dialog-content] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 420px;
+  padding-top: 8px;
+}
+
+.w-full {
+  width: 100%;
+}
+
+mat-form-field {
+  border-radius: 8px;
+}
+
+mat-select {
+  min-height: 48px;
+}
+
+
+[mat-dialog-actions] {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+[mat-dialog-actions] button {
+  min-width: 100px;
+}
+
+button[color="primary"] {
+  font-weight: 600;
+}
+
+button[mat-button] {
+  opacity: 0.8;
+}
+
+button[mat-button]:hover {
+  opacity: 1;
+}
