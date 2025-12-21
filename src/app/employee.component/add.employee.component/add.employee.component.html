@@ -1,6 +1,6 @@
 <h2 mat-dialog-title>Add new Employee</h2>
 
-<form (ngSubmit)="save()" #roomForm="ngForm" mat-dialog-content>
+<form (ngSubmit)="save()" #employeeForm="ngForm" mat-dialog-content>
   <mat-form-field appearance="fill" class="w-full">
     <mat-label>First Name</mat-label>
     <input
@@ -8,7 +8,7 @@
       type="text"
       name="firstName"
       [(ngModel)]="data.firstName"
-      required
+
     />
   </mat-form-field>
 
@@ -18,7 +18,7 @@
       matInput
       type="text"
       name="lastname"
-      [(ngModel)]="data.lastname"
+      [(ngModel)]="data.lastName"
       required
 
     />
@@ -35,10 +35,54 @@
     />
   </mat-form-field>
 
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Phone</mat-label>
+    <input
+      matInput
+      type="text"
+      name="phone"
+      [(ngModel)]="data.phone"
+
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Status</mat-label>
+    <input
+      matInput
+      type="text"
+      name="status"
+      [(ngModel)]="data.status"
+
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Room</mat-label>
+    <input
+      matInput
+      type="text"
+      name="room"
+      [(ngModel)]="data.room"
+
+    />
+  </mat-form-field>
+
   <div class="w-full">
     <button mat-stroked-button type="button" (click)="fileInput.click()">
       Choose picture
     </button>
+
+
+    @if (selectedFileName) {
+      <span class="ml-2">{{ selectedFileName }}</span>
+    } @else {
+      <span class="ml-2">No file selected</span>
+    }
+
+    <ng-template #noFile>
+      <span class="ml-2 text-gray-500">No file selected</span>
+    </ng-template>
 
     <input
       #fileInput
@@ -51,8 +95,8 @@
 
   <div mat-dialog-actions align="end">
     <button mat-button type="button" (click)="cancel()">Cancel</button>
-    <button mat-flat-button color="primary" type="submit" [disabled]="roomForm.invalid">
-      Create
+    <button mat-flat-button color="primary" type="submit" [disabled]="employeeForm.invalid">
+      Save
     </button>
   </div>
 </form>

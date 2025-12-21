@@ -1,47 +1,46 @@
 <div class="page-header">
-  <h2>Employees</h2>
-  <button class="btn primary" (click)="openForm()">New Employee</button>
+  <h2></h2>
+  <button class="btn primary" (click)="openCreationForm()">New Employee</button>
 </div>
 
+@if (employees.length > 0) {
+  <div class="cards">
+    @for (emp of employees; track emp.id) {
+      <mat-card class="employee-card">
 
-@if (employees.length) {
-  <table mat-table [dataSource]="employees" class="mat-elevation-z2" >
-    <ng-container matColumnDef="number">
-      <th mat-header-cell *matHeaderCellDef>No</th>
-      <td mat-cell *matCellDef="let emp">{{ emp.id }}</td>
-    </ng-container>
+        <mat-card-header>
+          <div mat-card-avatar class="employee-avatar">
+            {{ getFirstLetter(emp.firstName) }}{{ getFirstLetter(emp.lastName) }}
+          </div>
+          <mat-card-title>
+            {{ emp.firstName == null ?'' : emp.firstName }} {{ emp.lastName == null ?'' : emp.lastName }}
+          </mat-card-title>
+          <mat-card-subtitle>
+            {{ emp.status }}
+          </mat-card-subtitle>
+        </mat-card-header>
 
-    <ng-container matColumnDef="firstname">
-      <th mat-header-cell *matHeaderCellDef>FirstName</th>
-      <td mat-cell *matCellDef="let emp">{{ emp.firstName }}</td>
-    </ng-container>
+        <img class="employee-photo"
+             mat-card-image
+             [src]="getEmployeeImageUrl(emp)"
+             alt="Employee picture"
+             (error)="onImageError($event)"
+        />
 
-    <ng-container matColumnDef="lastname">
-      <th mat-header-cell *matHeaderCellDef>LastName</th>
-      <td mat-cell *matCellDef="let emp">{{ emp.lastName }}</td>
-    </ng-container>
+        <mat-card-content>
+          <p><strong>Room:</strong> {{ emp.room == null ?'' : emp.room }}</p>
+          <p><strong>Phone:</strong> {{ emp.phone == null ? '' : emp.phone }}</p>
+          <p><strong>Email:</strong> {{ emp.email == null ? '' : emp.email }}</p>
+        </mat-card-content>
 
-    <ng-container matColumnDef="email">
-      <th mat-header-cell *matHeaderCellDef>Email</th>
-      <td mat-cell *matCellDef="let emp">{{ emp.email }}</td>
-    </ng-container>
+        <mat-card-actions align="end">
+          <button mat-button color="primary"  (click)="openUpdateForm(emp)">Update</button>
+          <button mat-button color="warn" (click)="openDeleteDialog(emp)">Delete</button>
+        </mat-card-actions>
 
-    <ng-container matColumnDef="actions">
-      <th mat-header-cell *matHeaderCellDef>Action</th>
-      <td mat-cell *matCellDef="let room">delete
-
-      </td>
-    </ng-container>
-
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-  </table>
-
+      </mat-card>
+    }
+  </div>
 } @else {
-  <ng-template >
-    <div class="empty">No rooms yet.</div>
-  </ng-template>
+  <div class="empty">No employee yet.</div>
 }
-
-
-

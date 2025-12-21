@@ -31,7 +31,8 @@ export class AddEmployeeComponent {
 
   readonly dialogRef = inject(MatDialogRef<AddEmployeeComponent>);
   readonly data = inject<newEmployeeData>(MAT_DIALOG_DATA);
-  selectedFile: File | null = null;
+
+  selectedFileName = '';
 
   cancel() {
     this.dialogRef.close();
@@ -41,14 +42,21 @@ export class AddEmployeeComponent {
     this.dialogRef.close({
       email: this.data.email,
       firstName: this.data.firstName,
-      lastname: this.data.lastname,
-      picture: this.selectedFile,
+      lastName: this.data.lastName,
+      picture: this.data.picture,
+      room: this.data.room,
+      phone: this.data.phone,
+      status: this.data.status,
     })
   }
 
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
-    this.selectedFile = input.files?.[0] ?? null;
+    const file = input.files?.[0] ?? null;
+
+    this.data.picture = file;
+    this.selectedFileName = file ? file.name : '';
   }
+
 
 }

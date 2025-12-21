@@ -1,0 +1,9 @@
+<h2 mat-dialog-title>Delete file</h2>
+<mat-dialog-content>
+  Would you like to delete {{ data.employeeName }}?
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton mat-dialog-close (click)="cancel()">No </button>
+  <button matButton mat-dialog-close cdkFocusInitial (click)="delete()">Delete</button>
+</mat-dialog-actions>
+
