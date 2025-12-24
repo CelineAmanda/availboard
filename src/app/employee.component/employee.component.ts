@@ -44,6 +44,7 @@ export class EmployeeComponent implements OnInit {
   readonly dialog = inject(MatDialog);
   apiUrl: string = 'http://localhost:443/availBoard';
 
+
   constructor(private apiService: ApiService, private cdr: ChangeDetectorRef) {
   }
 
@@ -81,7 +82,6 @@ export class EmployeeComponent implements OnInit {
       );
 
   }
-
 
   getEmployeeImageUrl(emp: Employee): string {
     return `${this.apiUrl}/${emp.id}/picture` ;
@@ -123,7 +123,6 @@ export class EmployeeComponent implements OnInit {
           }
         })
     });
-
   }
 
   onImageError(event: Event) {
@@ -142,7 +141,6 @@ export class EmployeeComponent implements OnInit {
       dialogRef.afterClosed().subscribe((result) => {
         if(!result) return ;
         if(result.delete){ this.deleteEmployee(emp.id);}
-
       })
 
   }
@@ -150,6 +148,5 @@ export class EmployeeComponent implements OnInit {
   getFirstLetter(name: string | null | undefined): string {
      return name?.trim()?.[0] ?? '';
   }
-
 
 }
