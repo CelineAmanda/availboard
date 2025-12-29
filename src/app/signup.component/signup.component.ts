@@ -35,8 +35,7 @@ export class SignupComponent {
     };
 
     this.apiService.signing(user).subscribe({
-      next: res => {
-        console.log('Account created', res);
+      next: () => {
         this.router.navigate(['/employees']).then(r =>console.log(r) )
       },
       error: err => {

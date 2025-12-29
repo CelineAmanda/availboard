@@ -1,6 +1,6 @@
 import {Component, inject} from '@angular/core';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {MatButton} from '@angular/material/button';
+import {MatButton, MatIconButton} from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
   MatDialogActions,
@@ -10,6 +10,7 @@ import {
 } from '@angular/material/dialog';
 import {MatFormField, MatInput, MatLabel} from '@angular/material/input';
 import {newEmployeeData} from '../employee.component';
+import {MatIcon} from '@angular/material/icon';
 
 @Component({
   selector: 'app-add.employee.component',
@@ -22,7 +23,9 @@ import {newEmployeeData} from '../employee.component';
     MatFormField,
     MatInput,
     MatLabel,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MatIcon,
+    MatIconButton
   ],
   templateUrl: './add.employee.component.html',
   styleUrl: './add.employee.component.css',
@@ -56,6 +59,10 @@ export class AddEmployeeComponent {
 
     this.data.picture = file;
     this.selectedFileName = file ? file.name : '';
+  }
+
+  clearSelectedFile(): void {
+    this.selectedFileName = '';
   }
 
 

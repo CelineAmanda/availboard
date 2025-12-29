@@ -1,35 +1,39 @@
 <div class="page">
   <mat-card class="card" appearance="outlined">
-    <h1 class="title">Login</h1>
+    <div class="header">
+      <div class="logo">AM</div>
+      <div class="headings">
+        <h1 class="title">Welcome back</h1>
+        <p class="subtitle">Sign in to Availability Manager</p>
+      </div>
+    </div>
 
-    <form class="form" #loginForm="ngForm"  (ngSubmit)="login(loginForm)">
-      <mat-form-field appearance="outline" class="full">
+    <form class="form" #loginForm="ngForm" (ngSubmit)="login(loginForm)">
+      <mat-form-field appearance="outline" class="full field">
         <mat-label>Email</mat-label>
-        <input matInput type="email" name="email" ngModel required/>
+        <input matInput type="email" name="email" ngModel required />
       </mat-form-field>
 
-      <mat-form-field appearance="outline" class="full">
+      <mat-form-field appearance="outline" class="full field">
         <mat-label>Password</mat-label>
-        <input matInput type="password" name="password" ngModel required/>
+        <input matInput type="password" name="password" ngModel required />
       </mat-form-field>
 
       <button
-        mat-raised-button
+        mat-flat-button
+        color="primary"
         class="login-btn"
         type="submit"
         [disabled]="loginForm.invalid"
       >
-        Login
+        Sign in
       </button>
 
       <div class="links">
-        <a class="muted" href="#">Forgot <span class="link">Password?</span></a>
-        <div class="muted">
-          Don't have an account?
-          <a class="link" href="#">Sign up</a>
-        </div>
+        <a class="muted" href="#">Forgot password?</a>
+        <span class="dot">•</span>
+        <a class="link" href="#">Create account</a>
       </div>
     </form>
   </mat-card>
 </div>
-

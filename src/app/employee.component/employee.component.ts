@@ -5,14 +5,14 @@ import {ApiService} from '../share/api.service';
 import {Employee} from '../share/model';
 import {
   MatCard,
-  MatCardActions,
   MatCardContent, MatCardHeader,
   MatCardImage,
-  MatCardSubtitle,
   MatCardTitle
 } from '@angular/material/card';
-import {MatButton} from '@angular/material/button';
+import {MatButton, MatIconButton} from '@angular/material/button';
 import {DeleteEmployeeComponent} from './delete.employee.component/delete.employee.component';
+import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
+import {MatIcon} from '@angular/material/icon';
 
 export interface newEmployeeData {
   firstName: string;
@@ -29,12 +29,15 @@ export interface newEmployeeData {
   imports: [
     MatCard,
     MatCardTitle,
-    MatCardSubtitle,
     MatCardImage,
     MatCardContent,
-    MatCardActions,
     MatButton,
-    MatCardHeader
+    MatCardHeader,
+    MatMenuTrigger,
+    MatIconButton,
+    MatIcon,
+    MatMenu,
+    MatMenuItem
   ],
   templateUrl: './employee.component.html',
   styleUrl: './employee.component.css',
@@ -44,18 +47,16 @@ export class EmployeeComponent implements OnInit {
   readonly dialog = inject(MatDialog);
   apiUrl: string = 'http://localhost:443/availBoard';
 
-
-  constructor(private apiService: ApiService, private cdr: ChangeDetectorRef) {
-  }
-
+  constructor(private apiService: ApiService, private cdr: ChangeDetectorRef) {}
 
   loadData(): void{
     this.apiService.getEmployees().subscribe((result)=>{
       this.employees = result;
+      this.cdr.markForCheck();
     })
   }
   ngOnInit(): void {
-        this.loadData()
+    this.loadData()
     }
 
   openCreationForm() {
@@ -78,9 +79,7 @@ export class EmployeeComponent implements OnInit {
               console.error('Employee creation failed',err);
             }
           })
-      }
-      );
-
+      });
   }
 
   getEmployeeImageUrl(emp: Employee): string {
@@ -94,12 +93,11 @@ export class EmployeeComponent implements OnInit {
           this.employees = this.employees.filter(e => e.id !== employeeId);
           this.cdr.markForCheck();
         },
-          error: (err)=>{
+        error: (err)=>{
           console.error('Employee deletion failed', err)
         }
       }
     );
-
   }
 
   openUpdateForm(empl : Employee) {
@@ -134,19 +132,15 @@ export class EmployeeComponent implements OnInit {
     const dialogRef = this.dialog.open<DeleteEmployeeComponent, {delete:false, employeeName : string },{delete:false, employeeName : string}>(
       DeleteEmployeeComponent,
       {
-        width: '250px',
         data : { delete:false, employeeName : emp.lastName == null ? '': emp.lastName}
       });
-
       dialogRef.afterClosed().subscribe((result) => {
         if(!result) return ;
         if(result.delete){ this.deleteEmployee(emp.id);}
       })
-
   }
 
   getFirstLetter(name: string | null | undefined): string {
      return name?.trim()?.[0] ?? '';
   }
-
 }

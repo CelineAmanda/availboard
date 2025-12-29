@@ -1,6 +1,8 @@
 <div class="page-header">
-  <h2></h2>
-  <button class="btn primary" (click)="openCreationForm()">New Employee</button>
+  <h2>Employees</h2>
+  <button mat-raised-button color="primary" (click)="openCreationForm()">
+    + New Employee
+  </button>
 </div>
 
 @if (employees.length > 0) {
@@ -8,35 +10,57 @@
     @for (emp of employees; track emp.id) {
       <mat-card class="employee-card">
 
-        <mat-card-header>
+        <mat-card-header class="card-header">
           <div mat-card-avatar class="employee-avatar">
             {{ getFirstLetter(emp.firstName) }}{{ getFirstLetter(emp.lastName) }}
           </div>
+
           <mat-card-title>
-            {{ emp.firstName == null ?'' : emp.firstName }} {{ emp.lastName == null ?'' : emp.lastName }}
+            {{ emp.firstName || '' }} {{ emp.lastName || '' }}
           </mat-card-title>
-          <mat-card-subtitle>
-            {{ emp.status }}
-          </mat-card-subtitle>
+
+          <span class="spacer"></span>
+
+          <button
+            mat-icon-button
+            class="more-btn"
+            [matMenuTriggerFor]="empMenu"
+            aria-label="Employee actions"
+          >
+            <mat-icon>more_vert</mat-icon>
+          </button>
+
+          <mat-menu #empMenu="matMenu">
+            <button mat-menu-item (click)="openUpdateForm(emp)">
+              <mat-icon>edit</mat-icon>
+              <span>Edit</span>
+            </button>
+
+            <button mat-menu-item class="danger-item" (click)="openDeleteDialog(emp)">
+              <mat-icon>delete</mat-icon>
+              <span>Delete</span>
+            </button>
+          </mat-menu>
         </mat-card-header>
 
-        <img class="employee-photo"
-             mat-card-image
-             [src]="getEmployeeImageUrl(emp)"
-             alt="Employee picture"
-             (error)="onImageError($event)"
+        <img
+          class="employee-photo"
+          mat-card-image
+          [src]="getEmployeeImageUrl(emp)"
+          alt="Employee picture"
+          (error)="onImageError($event)"
         />
 
         <mat-card-content>
-          <p><strong>Room:</strong> {{ emp.room == null ?'' : emp.room }}</p>
-          <p><strong>Phone:</strong> {{ emp.phone == null ? '' : emp.phone }}</p>
-          <p><strong>Email:</strong> {{ emp.email == null ? '' : emp.email }}</p>
-        </mat-card-content>
+          <p><strong>Room:</strong> {{ emp.room || '' }}</p>
+          <p><strong>Phone:</strong> {{ emp.phone || '' }}</p>
+          <p><strong>Email:</strong> {{ emp.email || '' }}</p>
 
-        <mat-card-actions align="end">
-          <button mat-button color="primary"  (click)="openUpdateForm(emp)">Update</button>
-          <button mat-button color="warn" (click)="openDeleteDialog(emp)">Delete</button>
-        </mat-card-actions>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            {{ emp.status }}
+          </div>
+        </mat-card-content>
 
       </mat-card>
     }

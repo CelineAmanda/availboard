@@ -1,48 +1,109 @@
-h2[mat-dialog-title] {
-  margin: 0 0 16px;
-  font-size: 20px;
-  font-weight: 500;
+.dlg-title {
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
 }
 
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 360px;
+.dlg-form {
+  display: grid;
+  gap: 14px;
+  padding-top: 8px;
 }
 
-mat-form-field {
-  width: 100%;
+.section {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.section-title {
+  font-size: 0.8rem;
+  font-weight: 850;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: rgba(15, 23, 42, 0.55);
+  margin-bottom: 10px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
 }
 
 .w-full {
   width: 100%;
 }
 
-.w-full > button {
-  margin-right: 12px;
+/* subtle focus glow = modern */
+.field .mat-mdc-text-field-wrapper {
+  transition: box-shadow 150ms ease;
+}
+.field.mat-focused .mat-mdc-text-field-wrapper {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
 }
 
-.w-full span {
-  font-size: 13px;
-  color: rgba(0, 0, 0, 0.6);
-  vertical-align: middle;
+/* upload row */
+.upload {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-top: 2px;
 }
 
-[mat-dialog-actions] {
-  margin-top: 8px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+.upload-btn {
+  border-radius: 12px !important;
+  font-weight: 800 !important;
 }
 
-[mat-dialog-actions] button {
-  min-width: 88px;
+.file-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  color: rgba(15, 23, 42, 0.55);
+  background: rgba(255, 255, 255, 0.6);
 }
 
-button[mat-flat-button] {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+.file-meta.has-file {
+  border-style: solid;
+  color: rgba(15, 23, 42, 0.85);
 }
 
-button[mat-stroked-button]:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+.file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clear-file {
+  opacity: 0.7;
+}
+.clear-file:hover {
+  opacity: 1;
+}
+
+/* footer */
+.dlg-actions {
+  padding: 10px 16px 14px 16px;
+  gap: 10px;
+}
+
+.save-btn {
+  border-radius: 12px !important;
+  font-weight: 850 !important;
+  padding: 0 18px !important;
+  height: 40px;
 }

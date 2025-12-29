@@ -10,46 +10,22 @@ import {newEmployeeData} from '../employee.component/employee.component';
 export class ApiService{
    private backendUrl = 'http://localhost:443/availBoard'
 
-  constructor(private http: HttpClient) {
-  }
+  constructor(private http: HttpClient) {}
 
   createEmployee(emp: newEmployeeData): Observable<Employee> {
-    const fd = new FormData();
-    fd.append('firstName', emp.firstName);
-    fd.append('lastName', emp.lastName);
-    fd.append('email', emp.email);
-    fd.append('room',emp.room)
-    fd.append('status',emp.status)
-    fd.append('phone',emp.phone)
-    if (emp.picture) fd.append('picture', emp.picture);
-      return this.http.post<Employee>(`${this.backendUrl}/employees/add`, fd);
+      return this.http.post<Employee>(`${this.backendUrl}/employees/add`, this.buildFormData(emp));
   }
 
-
   getEmployees():Observable<Employee[]>{
-    //const headers = this.buildHeaders()
-    return this.http.get<Employee[]>(
-      `${this.backendUrl}/employees`
-      //{ headers }
-    );
+     return this.http.get<Employee[]>(`${this.backendUrl}/employees`);
    }
-
 
   deleteEmployee(id: number): Observable<string> {
     return this.http.delete<string>(`${this.backendUrl}/delete/employee/${id}`);
   }
 
   updateEmployee(id: number , emp: newEmployeeData): Observable<Employee>{
-    const fd = new FormData();
-    fd.append('firstName', emp.firstName);
-    fd.append('lastName', emp.lastName);
-    fd.append('email', emp.email);
-    fd.append('room',emp.room)
-    fd.append('status',emp.status)
-    fd.append('phone',emp.phone)
-    if (emp.picture) fd.append('picture', emp.picture);
-
-     return this.http.put<Employee>(`${this.backendUrl}/update/employee/${id}`,fd)
+     return this.http.put<Employee>(`${this.backendUrl}/update/employee/${id}`,this.buildFormData(emp))
   }
 
   signing(user: SigningData) {
@@ -60,6 +36,15 @@ export class ApiService{
      return this.http.post<User>(`${this.backendUrl}/auth/login`, credentials)
   }
 
-
-
+  buildFormData(emp: newEmployeeData) : FormData{
+     const fd = new FormData();
+     fd.append('firstName', emp.firstName);
+     fd.append('lastName', emp.lastName);
+     fd.append('email', emp.email);
+     fd.append('room',emp.room);
+     fd.append('status',emp.status);
+     fd.append('phone',emp.phone);
+     if (emp.picture) fd.append('picture', emp.picture);
+     return fd;
+   }
 }

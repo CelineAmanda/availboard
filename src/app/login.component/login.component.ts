@@ -37,7 +37,6 @@ export class LoginComponent {
     this.api.login(credentials).subscribe(
       {
         next: user => {
-          console.log(user);
           localStorage.setItem('token', user.token);
           this.router.navigate(['/employees']).then(r =>console.log(r) )
         },

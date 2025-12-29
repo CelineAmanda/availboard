@@ -1,88 +1,71 @@
-<h2 mat-dialog-title>Add new Employee</h2>
+<h2 mat-dialog-title class="dlg-title">
+  Add new employee
+</h2>
 
-<form (ngSubmit)="save()" #employeeForm="ngForm" mat-dialog-content>
-  <mat-form-field appearance="fill" class="w-full">
-    <mat-label>First Name</mat-label>
-    <input
-      matInput
-      type="text"
-      name="firstName"
-      [(ngModel)]="data.firstName"
+<form class="dlg-form" (ngSubmit)="save()" #employeeForm="ngForm" mat-dialog-content>
 
-    />
-  </mat-form-field>
+  <div class="section">
+    <div class="section-title">Identity</div>
 
-  <mat-form-field appearance="fill" class="w-full">
-    <mat-label>Last Name</mat-label>
-    <input
-      matInput
-      type="text"
-      name="lastname"
-      [(ngModel)]="data.lastName"
-      required
+    <div class="grid-2">
+      <mat-form-field appearance="outline" class="w-full field">
+        <mat-label>First name</mat-label>
+        <input matInput type="text" name="firstName" [(ngModel)]="data.firstName" />
+      </mat-form-field>
 
-    />
-  </mat-form-field>
+      <mat-form-field appearance="outline" class="w-full field">
+        <mat-label>Last name</mat-label>
+        <input matInput type="text" name="lastname" [(ngModel)]="data.lastName" required />
+      </mat-form-field>
+    </div>
+  </div>
 
-  <mat-form-field appearance="fill" class="w-full">
-    <mat-label>Email</mat-label>
-    <input
-      matInput
-      type="text"
-      name="email"
-      [(ngModel)]="data.email"
-      required
-    />
-  </mat-form-field>
+  <div class="section">
+    <div class="section-title">Contact</div>
 
-  <mat-form-field appearance="fill" class="w-full">
-    <mat-label>Phone</mat-label>
-    <input
-      matInput
-      type="text"
-      name="phone"
-      [(ngModel)]="data.phone"
+    <mat-form-field appearance="outline" class="w-full field">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" name="email" [(ngModel)]="data.email" required />
+    </mat-form-field>
 
-    />
-  </mat-form-field>
+    <mat-form-field appearance="outline" class="w-full field">
+      <mat-label>Phone</mat-label>
+      <input matInput type="text" name="phone" [(ngModel)]="data.phone" />
+    </mat-form-field>
+  </div>
 
-  <mat-form-field appearance="fill" class="w-full">
-    <mat-label>Status</mat-label>
-    <input
-      matInput
-      type="text"
-      name="status"
-      [(ngModel)]="data.status"
+  <div class="section">
+    <div class="section-title">Work</div>
 
-    />
-  </mat-form-field>
+    <div class="grid-2">
+      <mat-form-field appearance="outline" class="w-full field">
+        <mat-label>Status</mat-label>
+        <input matInput type="text" name="status" [(ngModel)]="data.status" />
+      </mat-form-field>
 
-  <mat-form-field appearance="fill" class="w-full">
-    <mat-label>Room</mat-label>
-    <input
-      matInput
-      type="text"
-      name="room"
-      [(ngModel)]="data.room"
+      <mat-form-field appearance="outline" class="w-full field">
+        <mat-label>Room</mat-label>
+        <input matInput type="text" name="room" [(ngModel)]="data.room" />
+      </mat-form-field>
+    </div>
+  </div>
 
-    />
-  </mat-form-field>
-
-  <div class="w-full">
-    <button mat-stroked-button type="button" (click)="fileInput.click()">
-      Choose picture
+  <div class="upload">
+    <button mat-stroked-button type="button" class="upload-btn" (click)="fileInput.click()">
+      <mat-icon>upload</mat-icon>
+      Upload picture
     </button>
 
-
-    @if (selectedFileName) {
-      <span class="ml-2">{{ selectedFileName }}</span>
-    } @else {
-      <span class="ml-2">No file selected</span>
-    }
-
-    <ng-template #noFile>
-      <span class="ml-2 text-gray-500">No file selected</span>
-    </ng-template>
+    <div class="file-meta" [class.has-file]="!!selectedFileName">
+      <span class="file-name">
+        {{ selectedFileName || 'No file selected' }}
+      </span>
+      @if (selectedFileName) {
+        <button mat-icon-button type="button" class="clear-file" (click)="clearSelectedFile()">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </div>
 
     <input
       #fileInput
@@ -93,11 +76,17 @@
     />
   </div>
 
-  <div mat-dialog-actions align="end">
-    <button mat-button type="button" (click)="cancel()">Cancel</button>
-    <button mat-flat-button color="primary" type="submit" [disabled]="employeeForm.invalid">
-      Save
-    </button>
-  </div>
 </form>
-
+<div mat-dialog-actions align="end" class="dlg-actions">
+  <button mat-button type="button" (click)="cancel()">Cancel</button>
+  <button
+    mat-flat-button
+    color="primary"
+    class="save-btn"
+    type="submit"
+    [disabled]="employeeForm.invalid"
+    (click)="save()"
+  >
+    Save
+  </button>
+</div>

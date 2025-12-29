@@ -1,9 +1,35 @@
-<h2 mat-dialog-title>Delete file</h2>
-<mat-dialog-content>
-  Would you like to delete {{ data.employeeName }}?
+<h2 mat-dialog-title class="dlg-title">
+  Delete employee?
+</h2>
+
+<mat-dialog-content class="dlg-content">
+  <div class="dlg-body">
+    <div class="danger-icon" aria-hidden="true">!</div>
+    <div class="dlg-text">
+      <div class="dlg-line">
+        Are you sure you want to delete <b>{{ data.employeeName }}</b>?
+      </div>
+      <div class="dlg-sub">
+        This action can’t be undone.
+      </div>
+    </div>
+  </div>
 </mat-dialog-content>
-<mat-dialog-actions>
-  <button matButton mat-dialog-close (click)="cancel()">No </button>
-  <button matButton mat-dialog-close cdkFocusInitial (click)="delete()">Delete</button>
+
+<mat-dialog-actions align="end" class="dlg-actions">
+  <button mat-stroked-button mat-dialog-close (click)="cancel()">
+    Cancel
+  </button>
+
+  <button
+    mat-flat-button
+    color="warn"
+    cdkFocusInitial
+    mat-dialog-close
+    (click)="delete()"
+  >
+    Delete
+  </button>
 </mat-dialog-actions>
+
 
