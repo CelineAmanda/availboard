@@ -45,7 +45,6 @@ export class LoginComponent {
         error: err => {
           this.isLoading = false;
 
-          // Typical cases
           if (err.status === 401 || err.status === 403) {
             this.errorMessage = 'Invalid email or password';
           } else {
