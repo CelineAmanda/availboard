@@ -17,12 +17,14 @@ import {Router} from '@angular/router';
     MatInput,
     ReactiveFormsModule,
     MatCard,
-    FormsModule
+    FormsModule,
   ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
 })
 export class LoginComponent {
+  errorMessage: string | null = null;
+  isLoading = false;
 
   constructor(private api : ApiService, private router: Router) {
   }
@@ -41,7 +43,19 @@ export class LoginComponent {
           this.router.navigate(['/employees']).then(r =>console.log(r) )
         },
         error: err => {
-          console.error('error while login',err)
+          this.isLoading = false;
+
+          // Typical cases
+          if (err.status === 401 || err.status === 403) {
+            this.errorMessage = 'Invalid email or password';
+          } else {
+            this.errorMessage = 'Something went wrong. Please try again later.';
+          }
+
+          console.error('error while login', err);
+        },
+        complete: () => {
+          this.isLoading = false;
         }
       }
     )

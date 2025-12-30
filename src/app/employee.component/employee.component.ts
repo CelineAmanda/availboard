@@ -60,25 +60,18 @@ export class EmployeeComponent implements OnInit {
     }
 
   openCreationForm() {
-    const dialogRef = this.dialog.open<AddEmployeeComponent,newEmployeeData,newEmployeeData>(
+    const dialogRef = this.dialog.open<AddEmployeeComponent,{emplData: newEmployeeData, isNewEmployee: boolean},Employee>(
       AddEmployeeComponent,
       {
-        data: {firstName:'',lastName:'',email:'',room:'',status:'',phone:'',picture:null},
+        data: {emplData: {firstName:'',lastName:'',email:'',room:'',status:'',phone:'',picture:null},
+          isNewEmployee:true}
       });
 
       dialogRef.afterClosed().subscribe(result => {
         if(!result) return;
+        this.employees = [result, ...this.employees];
+        this.cdr.markForCheck();
 
-        this.apiService.createEmployee(result).subscribe(
-          {
-            next :(created) => {
-              this.employees = [created, ...this.employees];
-              this.cdr.markForCheck();
-            },
-            error: (err) => {
-              console.error('Employee creation failed',err);
-            }
-          })
       });
   }
 
@@ -101,25 +94,20 @@ export class EmployeeComponent implements OnInit {
   }
 
   openUpdateForm(empl : Employee) {
-    const dialogRef = this.dialog.open<AddEmployeeComponent,newEmployeeData,newEmployeeData>(
+    const dialogRef = this.dialog.open<AddEmployeeComponent, {emplData: newEmployeeData, isNewEmployee: boolean, emplId:number },newEmployeeData>(
       AddEmployeeComponent,
       {
-        data: {firstName:empl.firstName,lastName:empl.lastName,email:empl.email,room:empl.room,status:empl.status,phone: empl.phone,picture:null},
+        data: {
+          emplData: {firstName:empl.firstName,lastName:empl.lastName,email:empl.email,room:empl.room,status:empl.status,phone: empl.phone,picture:null},
+          isNewEmployee: false,
+          emplId: empl.id
+        }
       });
 
     dialogRef.afterClosed().subscribe(result => {
       if(!result) return;
-
-      this.apiService.updateEmployee( empl.id, result).subscribe(
-        {
-          next: (updated) => {
-            this.employees = this.employees.map(e => e.id === updated.id ? updated : e);
-            this.cdr.markForCheck();
-          },
-          error: (err) => {
-            console.error('Employee creation failed',err);
-          }
-        })
+      this.employees = this.employees.map(e => e.id === empl.id ? empl : e);
+      this.cdr.markForCheck();
     });
   }
 

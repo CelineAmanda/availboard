@@ -1,5 +1,5 @@
-import {Component, inject} from '@angular/core';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {Component, inject, ViewChild} from '@angular/core';
+import {FormsModule, NgModel, ReactiveFormsModule} from '@angular/forms';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
@@ -8,9 +8,12 @@ import {
   MatDialogRef,
   MatDialogTitle
 } from '@angular/material/dialog';
-import {MatFormField, MatInput, MatLabel} from '@angular/material/input';
-import {newEmployeeData} from '../employee.component';
+import {MatError, MatFormField, MatInput, MatLabel} from '@angular/material/input';
+
 import {MatIcon} from '@angular/material/icon';
+import {ApiService} from '../../share/api.service';
+import {HttpErrorResponse} from '@angular/common/http';
+import {newEmployeeData} from '../employee.component';
 
 @Component({
   selector: 'app-add.employee.component',
@@ -25,7 +28,8 @@ import {MatIcon} from '@angular/material/icon';
     MatLabel,
     ReactiveFormsModule,
     MatIcon,
-    MatIconButton
+    MatIconButton,
+    MatError
   ],
   templateUrl: './add.employee.component.html',
   styleUrl: './add.employee.component.css',
@@ -33,31 +37,70 @@ import {MatIcon} from '@angular/material/icon';
 export class AddEmployeeComponent {
 
   readonly dialogRef = inject(MatDialogRef<AddEmployeeComponent>);
-  readonly data = inject<newEmployeeData>(MAT_DIALOG_DATA);
-
+  readonly data = inject<{emplData: newEmployeeData, isNewEmployee: boolean }>(MAT_DIALOG_DATA);
+  readonly updatedData = inject<{emplData: newEmployeeData, isNewEmployee: boolean, emplId:number }>(MAT_DIALOG_DATA);
   selectedFileName = '';
+  emailAlreadyUsed:boolean = false;
+  @ViewChild('emailModel') emailModel!: NgModel;
+
+
+
+  constructor(private apiService : ApiService) {
+  }
 
   cancel() {
     this.dialogRef.close();
   }
 
   save() {
-    this.dialogRef.close({
-      email: this.data.email,
-      firstName: this.data.firstName,
-      lastName: this.data.lastName,
-      picture: this.data.picture,
-      room: this.data.room,
-      phone: this.data.phone,
-      status: this.data.status,
-    })
+    if(this.data.isNewEmployee){
+      const createdEmployee = this.buildData(this.data.emplData)
+      this.apiService.createEmployee(createdEmployee).subscribe(
+        {
+          next :(created) => {
+            this.dialogRef.close(created)
+          },
+          error: (err: HttpErrorResponse) => {
+            if (err.status === 409) {
+              this.emailAlreadyUsed = true;
+              this.emailModel.control.setErrors({ emailTaken: true });
+            }
+          }
+        })
+    }
+
+    const updatedEmployee = this.buildData(this.updatedData.emplData)
+    this.apiService.updateEmployee( this.updatedData.emplId, updatedEmployee).subscribe(
+      {
+        next: (updated) => {
+         this.dialogRef.close(updated)
+        },
+        error: (err: HttpErrorResponse) => {
+          if (err.status === 409) {
+            this.emailAlreadyUsed = true;
+            this.emailModel.control.setErrors({ emailTaken: true });
+          }
+        }
+      })
+  }
+
+  buildData(empl: newEmployeeData) : newEmployeeData{
+    return {
+      email: empl.email,
+      firstName: empl.firstName,
+      lastName: empl.lastName,
+      picture:empl.picture,
+      room: empl.room,
+      phone: empl.phone,
+      status: empl.status,
+    }
   }
 
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0] ?? null;
 
-    this.data.picture = file;
+    this.data.emplData.picture = file;
     this.selectedFileName = file ? file.name : '';
   }
 
