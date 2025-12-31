@@ -76,7 +76,7 @@ export class EmployeeComponent implements OnInit {
   }
 
   getEmployeeImageUrl(emp: Employee): string {
-    return `${this.apiUrl}/${emp.id}/picture` ;
+    return `${this.apiUrl}/employees/picture/${emp.id}` ;
   }
 
   deleteEmployee(employeeId : number):void{
