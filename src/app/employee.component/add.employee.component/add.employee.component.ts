@@ -1,5 +1,5 @@
-import {Component, inject, ViewChild} from '@angular/core';
-import {FormsModule, NgModel, ReactiveFormsModule} from '@angular/forms';
+import {Component, inject, OnInit} from '@angular/core';
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
@@ -16,9 +16,12 @@ import {HttpErrorResponse} from '@angular/common/http';
 import {newEmployeeData} from '../employee.component';
 
 @Component({
-  selector: 'app-add.employee.component',
+  selector: 'app-add-employee',
+  templateUrl: './add.employee.component.html',
+  styleUrl: './add.employee.component.css',
+  standalone: true,
   imports: [
-    FormsModule,
+    ReactiveFormsModule,
     MatButton,
     MatDialogActions,
     MatDialogContent,
@@ -26,26 +29,38 @@ import {newEmployeeData} from '../employee.component';
     MatFormField,
     MatInput,
     MatLabel,
-    ReactiveFormsModule,
     MatIcon,
     MatIconButton,
     MatError
-  ],
-  templateUrl: './add.employee.component.html',
-  styleUrl: './add.employee.component.css',
+  ]
 })
-export class AddEmployeeComponent {
-
+export class AddEmployeeComponent implements OnInit {
   readonly dialogRef = inject(MatDialogRef<AddEmployeeComponent>);
-  readonly data = inject<{emplData: newEmployeeData, isNewEmployee: boolean }>(MAT_DIALOG_DATA);
-  readonly updatedData = inject<{emplData: newEmployeeData, isNewEmployee: boolean, emplId:number }>(MAT_DIALOG_DATA);
+  readonly data = inject<{emplData: newEmployeeData, isNewEmployee: boolean, emplId: number}>(MAT_DIALOG_DATA);
+
+  employeeForm!: FormGroup;
   selectedFileName = '';
-  emailAlreadyUsed:boolean = false;
-  @ViewChild('emailModel') emailModel!: NgModel;
+  emailAlreadyUsed = false;
 
+  constructor(
+    private fb: FormBuilder,
+    private apiService: ApiService
+  ) {}
 
+  ngOnInit() {
+    this.employeeForm = this.fb.group({
+      firstName: [this.data.emplData.firstName || ''],
+      lastName: [this.data.emplData.lastName || '', Validators.required],
+      email: [this.data.emplData.email || '', [Validators.required, Validators.email]],
+      phone: [this.data.emplData.phone || ''],
+      status: [this.data.emplData.status || ''],
+      room: [this.data.emplData.room || ''],
+      picture: [null]
+    });
 
-  constructor(private apiService : ApiService) {
+    if (!this.data.isNewEmployee && this.data.emplData.picture) {
+      this.selectedFileName = 'Existing picture';
+    }
   }
 
   cancel() {
@@ -53,60 +68,74 @@ export class AddEmployeeComponent {
   }
 
   save() {
-    if(this.data.isNewEmployee){
-      const createdEmployee = this.buildData(this.data.emplData)
-      this.apiService.createEmployee(createdEmployee).subscribe(
-        {
-          next :(created) => {
-            this.dialogRef.close(created)
-          },
-          error: (err: HttpErrorResponse) => {
-            if (err.status === 409) {
-              this.emailAlreadyUsed = true;
-              this.emailModel.control.setErrors({ emailTaken: true });
-            }
-          }
-        })
-    }
+    if (this.employeeForm.invalid) return;
 
-    const updatedEmployee = this.buildData(this.updatedData.emplData)
-    this.apiService.updateEmployee( this.updatedData.emplId, updatedEmployee).subscribe(
-      {
-        next: (updated) => {
-         this.dialogRef.close(updated)
-        },
-        error: (err: HttpErrorResponse) => {
-          if (err.status === 409) {
-            this.emailAlreadyUsed = true;
-            this.emailModel.control.setErrors({ emailTaken: true });
-          }
+    const dataToSend = this.data.isNewEmployee
+      ? this.employeeForm.value
+      : this.getChangedValues();
+
+    console.log(dataToSend)
+    const apiCall = this.data.isNewEmployee
+      ? this.apiService.createEmployee(dataToSend)
+      : this.apiService.updateEmployee(this.data.emplId, dataToSend);
+
+    apiCall.subscribe({
+      next: (result) => {
+        this.dialogRef.close(result);
+      },
+      error: (err: HttpErrorResponse) => {
+        if (err.status === 409) {
+          this.emailAlreadyUsed = true;
+          this.employeeForm.get('email')?.setErrors({ emailTaken: true });
         }
-      })
+      }
+    });
   }
 
-  buildData(empl: newEmployeeData) : newEmployeeData{
-    return {
-      email: empl.email,
-      firstName: empl.firstName,
-      lastName: empl.lastName,
-      picture:empl.picture,
-      room: empl.room,
-      phone: empl.phone,
-      status: empl.status,
-    }
+  getChangedValues(): newEmployeeData{
+    const changes: newEmployeeData = {
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+      status: '',
+      room: '',
+      picture: null,
+    };
+    (Object.keys(this.employeeForm.controls) as Array<keyof newEmployeeData>)
+      .forEach(key => {
+        const control = this.employeeForm.get(key);
+
+        if (key === 'picture') {
+          if (this.selectedFileName && this.selectedFileName !== 'Existing picture') {
+            changes.picture = control?.value;
+          }
+          return;
+        }
+
+        if (
+          control?.dirty &&
+          control.value !== this.data.emplData[key]
+        ) {
+          changes[key] = control.value;
+        }
+      });
+
+    return changes;
   }
 
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0] ?? null;
 
-    this.data.emplData.picture = file;
+    this.employeeForm.patchValue({ picture: file });
+    this.employeeForm.get('picture')?.markAsDirty();
     this.selectedFileName = file ? file.name : '';
   }
 
-  clearSelectedFile(): void {
+  clearSelectedFile() {
     this.selectedFileName = '';
+    this.employeeForm.patchValue({ picture: null });
+    this.employeeForm.get('picture')?.markAsPristine();
   }
-
-
 }
