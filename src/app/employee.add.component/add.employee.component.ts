@@ -11,9 +11,9 @@ import {
 import {MatError, MatFormField, MatInput, MatLabel} from '@angular/material/input';
 
 import {MatIcon} from '@angular/material/icon';
-import {ApiService} from '../../share/api.service';
+import {ApiService} from '../share/api.service';
 import {HttpErrorResponse} from '@angular/common/http';
-import {newEmployeeData} from '../employee.component';
+import {newEmployeeData} from '../employee.component/employee.component';
 
 @Component({
   selector: 'app-add-employee',
