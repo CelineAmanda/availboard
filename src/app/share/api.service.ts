@@ -1,7 +1,7 @@
 import {Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {Observable} from 'rxjs';
-import {Employee, LoginData, SigningData, User} from './model';
+import {Employee, EmployeeList, LoginData, SigningData, User} from './model';
 import {newEmployeeData} from '../employee.component/employee.component';
 
 @Injectable({
@@ -16,8 +16,12 @@ export class ApiService{
       return this.http.post<Employee>(`${this.backendUrl}/employees`, this.buildFormData(emp));
   }
 
-  getEmployees():Observable<Employee[]>{
-     return this.http.get<Employee[]>(`${this.backendUrl}/employees`);
+  getEmployees(pageIndex:number,pageSize: number):Observable<EmployeeList>{
+    const params = new HttpParams()
+      .set('page', pageIndex)
+      .set('size', pageSize);
+
+     return this.http.get<EmployeeList>(`${this.backendUrl}/employees`, {params});
    }
 
   deleteEmployee(id: number): Observable<string> {

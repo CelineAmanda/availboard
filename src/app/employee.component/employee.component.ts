@@ -1,11 +1,12 @@
 import {ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
 import {MatDialog} from '@angular/material/dialog';
-import {AddEmployeeComponent} from './add.employee.component/add.employee.component';
+import {AddEmployeeComponent} from '../employee.add.component/add.employee.component';
 import {ApiService} from '../share/api.service';
 import {Employee} from '../share/model';
 import {MatButton} from '@angular/material/button';
-import {DeleteEmployeeComponent} from './delete.employee.component/delete.employee.component';
+import {DeleteEmployeeComponent} from '../employee.delete.component/delete.employee.component';
 import {EmployeeCardComponent} from '../employee.card.component/employee.card.component';
+import {MatPaginator, PageEvent} from '@angular/material/paginator';
 export interface newEmployeeData {
   firstName: string;
   lastName: string;
@@ -21,6 +22,7 @@ export interface newEmployeeData {
   imports: [
     MatButton,
     EmployeeCardComponent,
+    MatPaginator,
   ],
   templateUrl: './employee.component.html',
   styleUrl: './employee.component.css',
@@ -29,17 +31,27 @@ export class EmployeeComponent implements OnInit {
   employees: Employee[] = [];
   readonly dialog = inject(MatDialog);
   apiUrl: string = 'http://localhost:8080/availBoard';
+  totalElements = 0;
+  pageIndex = 0;
+  pageSize = 10;
 
   constructor(private apiService: ApiService, private cdr: ChangeDetectorRef) {}
 
-  loadData(): void{
-    this.apiService.getEmployees().subscribe((result)=>{
-      this.employees = result;
-      this.cdr.markForCheck();
-    })
+  loadData(pageIndex: number, pageSize: number): void {
+    this.apiService.getEmployees(pageIndex, pageSize)
+      .subscribe((result) => {
+        this.employees = result.content;
+
+        this.totalElements = result.page.totalElements;
+        this.pageIndex = result.page.number;
+        this.pageSize = result.page.size;
+
+        this.cdr.markForCheck();
+      });
   }
+
   ngOnInit(): void {
-    this.loadData()
+    this.loadData(this.pageIndex,this.pageSize)
     }
 
   openCreationForm() {
@@ -107,5 +119,10 @@ export class EmployeeComponent implements OnInit {
 
   onDelete(emp: Employee) {
     this.openDeleteDialog(emp);
+  }
+  onPage(e: PageEvent): void {
+    this.pageIndex = e.pageIndex;
+    this.pageSize = e.pageSize;
+    this.loadData(this.pageIndex,this.pageSize);
   }
 }
