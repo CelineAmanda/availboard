@@ -1,0 +1,15 @@
+<div class="tv-container">
+    @if (employees.length > 0) {
+      <div class="cards">
+        @for (emp of employees; track emp.id) {
+          <app-employee-card
+            [emp]="emp"
+            [apiUrl]="apiUrl"
+            [isAdmin]="false"></app-employee-card>
+        }
+      </div>
+    } @else {
+      <div class="empty">No employee yet.</div>
+    }
+</div>
+
