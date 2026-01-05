@@ -8,7 +8,7 @@ import {newEmployeeData} from '../employee.component/employee.component';
   providedIn:'root'
 })
 export class ApiService{
-   private backendUrl = 'http://localhost:443/availBoard'
+   private backendUrl = 'http://localhost:8080/availBoard'
 
   constructor(private http: HttpClient) {}
 
