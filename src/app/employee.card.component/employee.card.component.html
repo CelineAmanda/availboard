@@ -1,0 +1,62 @@
+<mat-card class="employee-card">
+  <div class="card-top">
+    <div class="avatar">
+      {{ getFirstLetter(emp.firstName) }}{{ getFirstLetter(emp.lastName) }}
+    </div>
+
+    <div class="name">
+      <div class="first">{{ emp.firstName }}</div>
+      <div class="last">{{ emp.lastName }}</div>
+    </div>
+
+    <span class="spacer"></span>
+
+    @if (isAdmin){
+      <button
+        mat-icon-button
+        [matMenuTriggerFor]="menu"
+        class="menu-btn"
+      >
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    <mat-menu  #menu="matMenu">
+      <button mat-menu-item (click)="edit.emit(emp)">
+        <mat-icon>edit</mat-icon>
+        Edit
+      </button>
+      <button class="danger-item" mat-menu-item (click)="remove.emit(emp)">
+        <mat-icon >delete</mat-icon>
+        Delete
+      </button>
+    </mat-menu>
+    }
+  </div>
+
+  <img
+    class="photo"
+    [src]="getEmployeeImageUrl()"
+    (error)="onImageError($event)"
+    alt="Employee picture"
+  />
+
+  <div class="info">
+    <div class="row">
+      <span>Room:</span>
+      <strong>{{ emp.room }}</strong>
+    </div>
+    <div class="row">
+      <span>Phone:</span>
+      <strong>{{ emp.phone }}</strong>
+    </div>
+    <div class="row">
+      <span>Email:</span>
+      <strong>{{ emp.email }}</strong>
+    </div>
+  </div>
+
+  <div class="status">
+    <span class="dot"></span>
+    {{ emp.status }}
+  </div>
+
+</mat-card>
