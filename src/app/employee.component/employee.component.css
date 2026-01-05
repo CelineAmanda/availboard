@@ -1,25 +1,12 @@
 :host {
-  --bg: #f7f8fb;
-  --surface: #ffffff;
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: rgba(15, 23, 42, 0.08);
-
-  --primary: #2563eb;
-  --primary-2: #3b82f6;
-
-  --radius-lg: 18px;
-  --radius-md: 14px;
-
-  --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.12);
-
   display: block;
   padding: clamp(16px, 2vw, 28px);
+
   background:
-    radial-gradient(1200px 600px at 15% 0%, rgba(37, 99, 235, 0.10), transparent 55%),
-    radial-gradient(900px 500px at 85% 10%, rgba(34, 197, 94, 0.08), transparent 55%),
+    radial-gradient(1200px 600px at 15% 0%, var(--hero-blue), transparent 55%),
+    radial-gradient(900px 500px at 85% 10%, var(--hero-green), transparent 55%),
     var(--bg);
+
   min-height: 100vh;
   color: var(--text);
 }
@@ -39,6 +26,7 @@
   font-weight: 750;
   letter-spacing: -0.02em;
   line-height: 1.2;
+  color: var(--text);
 }
 
 .page-header h2::after {
@@ -64,14 +52,18 @@
   padding: 36px;
   text-align: center;
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px dashed rgba(15, 23, 42, 0.18);
+
+  background: var(--surface-2);
+  border: 1px dashed var(--border-2);
   color: var(--muted);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+  box-shadow: var(--shadow-soft);
 }
 
 @media (max-width: 480px) {
-  :host { padding: 14px; }
+  :host {
+    padding: 14px;
+  }
+
   .page-header {
     flex-direction: column;
     align-items: flex-start;

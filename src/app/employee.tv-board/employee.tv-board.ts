@@ -17,7 +17,7 @@ export class EmployeeTvBoard implements OnInit, OnDestroy {
   employees: Employee[] = [];
   totalElements = 0;
   pageIndex = 0;
-  pageSize = 5;
+  pageSize = 2;
 
   now = new Date();
   apiUrl: string = 'http://localhost:8080/availBoard';
@@ -31,7 +31,7 @@ export class EmployeeTvBoard implements OnInit, OnDestroy {
       .subscribe(() => (this.now = new Date()));
 
     this.loadData();
-    interval(1800000)
+    interval(10000)
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => this.nextPage());
   }
