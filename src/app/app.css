@@ -1,9 +1,0 @@
-.app-main {
-  padding: 28px;
-}
-
-@media (max-width: 640px) {
-  .app-main {
-    padding: 18px;
-  }
-}
