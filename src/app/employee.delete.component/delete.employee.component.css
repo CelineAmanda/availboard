@@ -2,7 +2,7 @@
   font-weight: 850;
   letter-spacing: -0.02em;
   margin-bottom: 6px;
-  color: var(--text);
+  color:  var(--dialog-text);
 }
 
 .dlg-content {
@@ -31,13 +31,13 @@
 .dlg-text .dlg-line {
   font-size: 0.95rem;
   line-height: 1.35rem;
-  color: var(--text);
+  color:  var(--dialog-text);
 }
 
 .dlg-sub {
   margin-top: 4px;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--dialog-text);
 }
 
 .dlg-actions {

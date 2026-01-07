@@ -4,11 +4,13 @@ import {Employee} from '../share/model';
 import {ApiService} from '../share/api.service';
 
 import {EmployeeCardComponent} from '../employee.card.component/employee.card.component';
+import {DatePipe} from '@angular/common';
 
 @Component({
   selector: 'app-employee.tv-board',
   imports: [
-    EmployeeCardComponent
+    EmployeeCardComponent,
+    DatePipe
   ],
   templateUrl: './employee.tv-board.html',
   styleUrl: './employee.tv-board.css',
@@ -20,6 +22,7 @@ export class EmployeeTvBoard implements OnInit, OnDestroy {
   pageSize = 2;
 
   now = new Date();
+  private timer?: number;
   apiUrl: string = 'http://localhost:8080/availBoard';
   private destroy$ = new Subject<void>();
 
@@ -33,7 +36,10 @@ export class EmployeeTvBoard implements OnInit, OnDestroy {
     this.loadData();
     interval(10000)
       .pipe(takeUntil(this.destroy$))
-      .subscribe(() => this.nextPage());
+      .subscribe(() => {
+        this.nextPage();
+        this.now = new Date()
+      });
   }
 
   loadData(): void {
@@ -56,6 +62,7 @@ export class EmployeeTvBoard implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+    if (this.timer) window.clearInterval(this.timer);
   }
 }
 

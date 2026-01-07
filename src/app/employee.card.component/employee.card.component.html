@@ -1,7 +1,12 @@
 <mat-card class="employee-card">
   <div class="card-top">
     <div class="avatar">
-      {{ getFirstLetter(emp.firstName) }}{{ getFirstLetter(emp.lastName) }}
+      <img
+        class="avatar-img"
+        [src]="getEmployeeImageUrl()"
+        (error)="onImageError($event)"
+        alt="Employee picture"
+      />
     </div>
 
     <div class="name">
