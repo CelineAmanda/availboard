@@ -27,3 +27,15 @@ export interface LoginData{
   email:string;
   password:string;
 }
+
+export interface PageData{
+  size: number;
+  totalElements: number;
+  totalPages: number;
+  number: number;
+}
+
+export interface EmployeeList {
+  content: Employee[];
+  page: PageData;
+}
