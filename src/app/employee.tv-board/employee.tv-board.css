@@ -71,7 +71,7 @@
 }
 
 .tv-logo {
-  width: clamp(80px, 8vw, 180px);
+  width: 18vw;
   height: auto;
 }
 
