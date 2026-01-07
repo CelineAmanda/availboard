@@ -1,0 +1,96 @@
+:host {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+
+  --footer-h: 80px;
+
+  background:
+    radial-gradient(1200px 600px at 15% 0%, var(--hero-blue), transparent 55%),
+    radial-gradient(900px 500px at 85% 10%, var(--hero-green), transparent 55%),
+    var(--bg);
+
+  overflow: hidden;
+}
+
+.tv-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: rgba(17, 24, 39, 0.35);
+  overflow: hidden;
+}
+
+.tv-screen {
+  position: absolute;
+  inset: 16px 16px var(--footer-h) 16px;
+  border-radius: 14px;
+
+  background:
+    radial-gradient(1200px 600px at 15% 0%, var(--hero-blue), transparent 55%),
+    radial-gradient(900px 500px at 85% 10%, var(--hero-green), transparent 55%),
+    var(--bg2);
+
+  overflow: auto;
+  padding: clamp(14px, 1.4vw, 22px);
+  z-index: 1;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  align-items: stretch;
+}
+
+.empty {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.tv-footer {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+
+  height: var(--footer-h);
+  padding: 0 clamp(14px, 1.4vw, 22px);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  z-index: 5;
+  pointer-events: none;
+}
+
+.tv-logo {
+  width: 18vw;
+  height: auto;
+}
+
+.tv-clock {
+  font-size: clamp(1.2rem, 1.8vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.tv-screen::-webkit-scrollbar {
+  width: 10px;
+}
+.tv-screen::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+.tv-screen::-webkit-scrollbar-track {
+  background: transparent;
+}

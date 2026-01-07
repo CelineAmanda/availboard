@@ -1,19 +1,12 @@
 import {ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
 import {MatDialog} from '@angular/material/dialog';
-import {AddEmployeeComponent} from './add.employee.component/add.employee.component';
+import {AddEmployeeComponent} from '../employee.add.component/add.employee.component';
 import {ApiService} from '../share/api.service';
 import {Employee} from '../share/model';
-import {
-  MatCard,
-  MatCardContent, MatCardHeader,
-  MatCardImage,
-  MatCardTitle
-} from '@angular/material/card';
-import {MatButton, MatIconButton} from '@angular/material/button';
-import {DeleteEmployeeComponent} from './delete.employee.component/delete.employee.component';
-import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
-import {MatIcon} from '@angular/material/icon';
-
+import {MatButton} from '@angular/material/button';
+import {DeleteEmployeeComponent} from '../employee.delete.component/delete.employee.component';
+import {EmployeeCardComponent} from '../employee.card.component/employee.card.component';
+import {MatPaginator, PageEvent} from '@angular/material/paginator';
 export interface newEmployeeData {
   firstName: string;
   lastName: string;
@@ -27,17 +20,9 @@ export interface newEmployeeData {
 @Component({
   selector: 'app-employee.component',
   imports: [
-    MatCard,
-    MatCardTitle,
-    MatCardImage,
-    MatCardContent,
     MatButton,
-    MatCardHeader,
-    MatMenuTrigger,
-    MatIconButton,
-    MatIcon,
-    MatMenu,
-    MatMenuItem
+    EmployeeCardComponent,
+    MatPaginator,
   ],
   templateUrl: './employee.component.html',
   styleUrl: './employee.component.css',
@@ -45,18 +30,28 @@ export interface newEmployeeData {
 export class EmployeeComponent implements OnInit {
   employees: Employee[] = [];
   readonly dialog = inject(MatDialog);
-  apiUrl: string = 'http://localhost:443/availBoard';
+  apiUrl: string = 'http://localhost:8080/availBoard';
+  totalElements = 0;
+  pageIndex = 0;
+  pageSize = 10;
 
   constructor(private apiService: ApiService, private cdr: ChangeDetectorRef) {}
 
-  loadData(): void{
-    this.apiService.getEmployees().subscribe((result)=>{
-      this.employees = result;
-      this.cdr.markForCheck();
-    })
+  loadData(pageIndex: number, pageSize: number): void {
+    this.apiService.getEmployees(pageIndex, pageSize)
+      .subscribe((result) => {
+        this.employees = result.content;
+
+        this.totalElements = result.page.totalElements;
+        this.pageIndex = result.page.number;
+        this.pageSize = result.page.size;
+
+        this.cdr.markForCheck();
+      });
   }
+
   ngOnInit(): void {
-    this.loadData()
+    this.loadData(this.pageIndex,this.pageSize)
     }
 
   openCreationForm() {
@@ -75,10 +70,6 @@ export class EmployeeComponent implements OnInit {
       });
   }
 
-  getEmployeeImageUrl(emp: Employee): string {
-    return `${this.apiUrl}/${emp.id}/picture` ;
-  }
-
   deleteEmployee(employeeId : number):void{
     this.apiService.deleteEmployee(employeeId).subscribe(
       {
@@ -94,7 +85,7 @@ export class EmployeeComponent implements OnInit {
   }
 
   openUpdateForm(empl : Employee) {
-    const dialogRef = this.dialog.open<AddEmployeeComponent, {emplData: newEmployeeData, isNewEmployee: boolean, emplId:number },newEmployeeData>(
+    const dialogRef = this.dialog.open<AddEmployeeComponent, {emplData: newEmployeeData, isNewEmployee: boolean, emplId:number },Employee>(
       AddEmployeeComponent,
       {
         data: {
@@ -104,16 +95,11 @@ export class EmployeeComponent implements OnInit {
         }
       });
 
-    dialogRef.afterClosed().subscribe(result => {
-      if(!result) return;
-      this.employees = this.employees.map(e => e.id === empl.id ? empl : e);
+    dialogRef.afterClosed().subscribe((result) => {
+      if (!result) return;
+      this.employees = this.employees.map(e => e.id === empl.id ? { ...e, ...result } as any : e);
       this.cdr.markForCheck();
     });
-  }
-
-  onImageError(event: Event) {
-    const img = event.target as HTMLImageElement;
-    img.src = '/avatar.jpg';
   }
 
   openDeleteDialog(emp : Employee){
@@ -127,8 +113,16 @@ export class EmployeeComponent implements OnInit {
         if(result.delete){ this.deleteEmployee(emp.id);}
       })
   }
+  onEdit(emp: Employee) {
+    this.openUpdateForm(emp);
+  }
 
-  getFirstLetter(name: string | null | undefined): string {
-     return name?.trim()?.[0] ?? '';
+  onDelete(emp: Employee) {
+    this.openDeleteDialog(emp);
+  }
+  onPage(e: PageEvent): void {
+    this.pageIndex = e.pageIndex;
+    this.pageSize = e.pageSize;
+    this.loadData(this.pageIndex,this.pageSize);
   }
 }

@@ -1,124 +1,123 @@
-/* You can add global styles to this file, and also import other style files */
-
-html, body { height: 100%; }
+html, body { height: 100vh; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
+:root {
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+
+  --surface-2: rgba(255, 255, 255, 0.7);
+  --surface-glass: rgba(255, 255, 255, 0.65);
+
+  --text: #0f172a;
+  --dialog-text:  #0f172a;
+  --muted: #64748b;
+
+  --border: rgba(15, 23, 42, 0.08);
+  --border-2: rgba(15, 23, 42, 0.18);
+  --divider: rgba(15, 23, 42, 0.04);
+
+  --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.12);
+  --shadow-soft: 0 8px 22px rgba(15, 23, 42, 0.06);
+
+  --primary: #2563eb;
+  --primary-2: #3b82f6;
+
+  --primary-ring: rgba(37, 99, 235, 0.16);
+  --primary-border-hover: rgba(37, 99, 235, 0.18);
+  --primary-shadow: rgba(37, 99, 235, 0.30);
+  --primary-dot: rgba(37, 99, 235, 0.75);
+
+  --accent-green-soft: rgba(34, 197, 94, 0.14);
+  --accent-green-bg: rgba(34, 197, 94, 0.08);
+
+  --hero-blue: rgba(16, 82, 228, 0.1);
+  --hero-green: rgba(34, 197, 94, 0.08);
+
+  --danger: #b91c1c;
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  --danger-border: rgba(239, 68, 68, 0.22);
+
+  --on-surface-strong: rgba(255, 255, 255, 0.95);
+  --on-surface: rgba(255, 255, 255, 0.85);
+  --on-surface-border: rgba(255, 255, 255, 0.9);
+  --on-surface-ring: rgba(255, 255, 255, 0.7);
+  --inset-highlight: rgba(255, 255, 255, 0.6);
+
+  --card-accent:
+    radial-gradient(700px 140px at 20% 0%, rgba(37, 99, 235, 0.18), transparent 55%),
+    radial-gradient(700px 140px at 80% 0%, rgba(34, 197, 94, 0.14), transparent 60%);
 }
 
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  background: white;
+html[data-theme="dark"] {
+  --bg: #0b1220;
+  --bg2: #172950;
+  --surface: #111827;
+
+  --surface-2: rgba(17, 24, 39, 0.78);
+  --surface-glass: rgba(17, 24, 39, 0.62);
+
+  --text: #e5e7eb;
+  --dialog-text: #0f172a;
+  --muted: #e5e7eb;
+
+  --border: rgba(229, 231, 235, 0.12);
+  --border-2: rgba(229, 231, 235, 0.22);
+  --divider: rgba(229, 231, 235, 0.08);
+
+  --shadow-sm: 0 10px 26px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.55);
+  --shadow-soft: 0 14px 34px rgba(0, 0, 0, 0.35);
+
+  --primary: #60a5fa;
+  --primary-2: #3b82f6;
+
+  --primary-ring: rgba(96, 165, 250, 0.22);
+  --primary-border-hover: rgba(96, 165, 250, 0.28);
+  --primary-shadow: rgba(96, 165, 250, 0.22);
+  --primary-dot: rgba(96, 165, 250, 0.85);
+
+  --accent-green-soft: rgba(34, 197, 94, 0.18);
+  --accent-green-bg: rgba(34, 197, 94, 0.12);
+
+  --hero-blue: rgba(186, 212, 237, 0.14);
+  --hero-green: rgba(34, 197, 94, 0.10);
+
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.16);
+  --danger-border: rgba(248, 113, 113, 0.26);
+
+  --on-surface-strong: rgba(17, 24, 39, 0.92);
+  --on-surface: rgba(17, 24, 39, 0.78);
+  --on-surface-border: rgba(17, 24, 39, 0.85);
+  --on-surface-ring: rgba(17, 24, 39, 0.65);
+  --inset-highlight: rgba(255, 255, 255, 0.06);
+
+  --card-accent:
+    radial-gradient(700px 140px at 20% 0%, rgba(96, 165, 250, 0.22), transparent 55%),
+    radial-gradient(700px 140px at 80% 0%, rgba(34, 197, 94, 0.18), transparent 60%);
+
+  color-scheme: dark;
 }
 
-.table th,
-.table td {
-  border: 1px solid #ddd;
-  padding: 8px 10px;
-  text-align: left;
+html, body {
+  height: 100%;
 }
 
-.table th {
-  background: #f5f5f5;
+body {
+  background: var(--bg);
+  color: var(--text);
 }
 
-.empty {
-  text-align: center;
-  color: #777;
+.mat-mdc-dialog-container {
+  color: var(--text);
 }
 
-.btn {
-  border: none;
-  padding: 6px 12px;
-  border-radius: 4px;
-  cursor: pointer;
-  background: #e0e0e0;
-}
-
-.btn.primary {
-  background: #1976d2;
-  color: white;
-}
-
-.btn.danger {
-  background: #d32f2f;
-  color: white;
-}
-
-.btn.small {
-  font-size: 12px;
-  padding: 4px 8px;
-  margin-right: 4px;
-}
-
-.badge-yes,
-.badge-no {
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 12px;
-  color: white;
-}
-
-.badge-yes {
-  background: #388e3c;
-}
-
-.badge-no {
-  background: #f57c00;
-}
-
-/* Modal */
-
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.3);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.modal {
-  background: white;
-  padding: 16px 20px;
-  border-radius: 8px;
-  width: 380px;
-  max-width: 90%;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.modal-footer {
-  margin-top: 16px;
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.form-group {
-  margin-bottom: 10px;
-  display: flex;
-  flex-direction: column;
-}
-
-.form-group label {
-  margin-bottom: 4px;
-  font-size: 13px;
-}
-
-.form-group input,
-.form-group select {
-  padding: 6px 8px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
+a {
+  color: var(--primary);
 }

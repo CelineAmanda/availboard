@@ -1,8 +1,8 @@
 <h2 mat-dialog-title class="dlg-title">
-  Add new employee
+  {{ data.isNewEmployee ? 'Add new employee' : 'Edit employee' }}
 </h2>
 
-<form class="dlg-form" (ngSubmit)="save()" #employeeForm="ngForm" mat-dialog-content>
+<form class="dlg-form" [formGroup]="employeeForm" (ngSubmit)="save()" mat-dialog-content>
 
   <div class="section">
     <div class="section-title">Identity</div>
@@ -10,12 +10,13 @@
     <div class="grid-2">
       <mat-form-field appearance="outline" class="w-full field">
         <mat-label>First name</mat-label>
-        <input matInput type="text" name="firstName" [(ngModel)]="data.emplData.firstName" />
+        <input matInput formControlName="firstName" />
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="w-full field">
         <mat-label>Last name</mat-label>
-        <input matInput type="text" name="lastname" [(ngModel)]="data.emplData.lastName" required />
+        <input matInput formControlName="lastName" />
+        <mat-error>Last name is required</mat-error>
       </mat-form-field>
     </div>
   </div>
@@ -28,14 +29,21 @@
       <input
         matInput
         type="email"
-        name="email"
-        [(ngModel)]="data.emplData.email"
-        required
-        #emailModel="ngModel"
-        (ngModelChange)="emailAlreadyUsed = false; "
+        formControlName="email"
+        (input)="emailAlreadyUsed = false"
       />
-      @if(emailAlreadyUsed) {
+      @if (employeeForm.get('email')?.hasError('required')){
+        <mat-error >
+          Email is required
+        </mat-error>
+      }
+      @if (employeeForm.get('email')?.hasError('email')){
         <mat-error>
+          Invalid email format
+        </mat-error>
+      }
+      @if (emailAlreadyUsed){
+        <mat-error >
           This email is already in use
         </mat-error>
       }
@@ -43,7 +51,7 @@
 
     <mat-form-field appearance="outline" class="w-full field">
       <mat-label>Phone</mat-label>
-      <input matInput type="text" name="phone" [(ngModel)]="data.emplData.phone" />
+      <input matInput formControlName="phone" />
     </mat-form-field>
   </div>
 
@@ -53,12 +61,12 @@
     <div class="grid-2">
       <mat-form-field appearance="outline" class="w-full field">
         <mat-label>Status</mat-label>
-        <input matInput type="text" name="status" [(ngModel)]="data.emplData.status" />
+        <input matInput formControlName="status" />
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="w-full field">
         <mat-label>Room</mat-label>
-        <input matInput type="text" name="room" [(ngModel)]="data.emplData.room" />
+        <input matInput formControlName="room" />
       </mat-form-field>
     </div>
   </div>
@@ -73,11 +81,17 @@
       <span class="file-name">
         {{ selectedFileName || 'No file selected' }}
       </span>
-      @if (selectedFileName) {
-        <button mat-icon-button type="button" class="clear-file" (click)="clearSelectedFile()">
+      @if (selectedFileName){
+        <button
+          mat-icon-button
+          type="button"
+          class="clear-file"
+          (click)="clearSelectedFile()"
+        >
           <mat-icon>close</mat-icon>
         </button>
       }
+
     </div>
 
     <input
@@ -96,10 +110,9 @@
       color="primary"
       class="save-btn"
       type="submit"
-      [disabled]="employeeForm.invalid "
+      [disabled]="employeeForm.invalid"
     >
       Save
     </button>
   </div>
 </form>
-

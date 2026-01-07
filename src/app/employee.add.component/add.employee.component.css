@@ -2,6 +2,7 @@
   font-weight: 850;
   letter-spacing: -0.02em;
   margin-bottom: 6px;
+  color: var(--text);
 }
 
 .dlg-form {
@@ -13,8 +14,8 @@
 .section {
   padding: 12px;
   border-radius: 14px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--border);
+  background: var(--surface-glass);
 }
 
 .section-title {
@@ -22,7 +23,7 @@
   font-weight: 850;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: rgba(15, 23, 42, 0.55);
+  color: var(--muted);
   margin-bottom: 10px;
 }
 
@@ -42,15 +43,14 @@
   width: 100%;
 }
 
-/* subtle focus glow = modern */
 .field .mat-mdc-text-field-wrapper {
   transition: box-shadow 150ms ease;
 }
+
 .field.mat-focused .mat-mdc-text-field-wrapper {
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  box-shadow: 0 0 0 3px var(--primary-ring);
 }
 
-/* upload row */
 .upload {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -72,14 +72,14 @@
 
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px dashed rgba(15, 23, 42, 0.18);
-  color: rgba(15, 23, 42, 0.55);
-  background: rgba(255, 255, 255, 0.6);
+  border: 1px dashed var(--border-2);
+  color: var(--muted);
+  background: var(--surface-glass);
 }
 
 .file-meta.has-file {
   border-style: solid;
-  color: rgba(15, 23, 42, 0.85);
+  color: var(--text);
 }
 
 .file-name {
@@ -91,11 +91,11 @@
 .clear-file {
   opacity: 0.7;
 }
+
 .clear-file:hover {
   opacity: 1;
 }
 
-/* footer */
 .dlg-actions {
   padding: 10px 16px 14px 16px;
   gap: 10px;
