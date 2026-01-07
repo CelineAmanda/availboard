@@ -28,15 +28,6 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         return throwError(() => error);
       }
 
-      if (error.status === 0) {
-        snackBar.open('Network error. Check your connection and try again.', 'Dismiss', {
-          duration: 6000,
-          horizontalPosition: 'right',
-          verticalPosition: 'top',
-        });
-        return throwError(() => error);
-      }
-
       if (error.status >= 500) {
         snackBar.open(toUserMessage(error), 'Dismiss', {
           duration: 6000,
