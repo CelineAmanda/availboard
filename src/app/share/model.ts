@@ -6,6 +6,7 @@ export interface Employee {
   phone: string;
   status: string;
   room: string;
+  jobPosition: string;
 }
 export interface SigningData {
   email: string;

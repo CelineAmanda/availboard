@@ -55,6 +55,7 @@ export class AddEmployeeComponent implements OnInit {
       phone: [this.data.emplData.phone || ''],
       status: [this.data.emplData.status || ''],
       room: [this.data.emplData.room || ''],
+      jobPosition: [this.data.emplData.jobPosition || ''],
       picture: [null]
     });
 
@@ -100,6 +101,7 @@ export class AddEmployeeComponent implements OnInit {
       phone: '',
       status: '',
       room: '',
+      jobPosition:'',
       picture: null,
     };
     (Object.keys(this.employeeForm.controls) as Array<keyof newEmployeeData>)

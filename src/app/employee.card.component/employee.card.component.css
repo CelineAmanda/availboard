@@ -37,8 +37,8 @@
   gap: 12px;
 }
 .avatar {
-  width: 54px;
-  height: 54px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   overflow: hidden;
   flex: 0 0 auto;
@@ -64,7 +64,7 @@
 }
 
 .name .first {
-  font-size: 1.05rem;
+  font-size: 1.50vw;
   font-weight: 800;
   letter-spacing: -0.015em;
   line-height: 1.15;
@@ -74,14 +74,16 @@
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
+
 }
 
-.name .last {
+.name .position {
   margin-top: 2px;
   font-size: 0.95rem;
-  font-weight: 750;
+  font-weight: 500;
   color: var(--text);
   opacity: 0.92;
+  font-family: monospace;
 
   display: -webkit-box;
   -webkit-line-clamp: 1;
@@ -158,6 +160,7 @@
 .status {
   margin: 0 18px 18px 18px;
   width: calc(100% - 36px);
+  height: 3vw;
 
   display: inline-flex;
   align-items: center;

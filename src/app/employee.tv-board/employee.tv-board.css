@@ -27,11 +27,11 @@
   position: absolute;
   inset: 16px 16px var(--footer-h) 16px;
   border-radius: 14px;
+  background-image: url("/network.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
 
-  background:
-    radial-gradient(1200px 600px at 15% 0%, var(--hero-blue), transparent 55%),
-    radial-gradient(900px 500px at 85% 10%, var(--hero-green), transparent 55%),
-    var(--bg2);
+
 
   overflow: auto;
   padding: clamp(14px, 1.4vw, 22px);

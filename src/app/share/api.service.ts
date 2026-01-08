@@ -48,6 +48,7 @@ export class ApiService{
      fd.append('room',emp.room);
      fd.append('status',emp.status);
      fd.append('phone',emp.phone);
+     fd.append('jobPosition',emp.jobPosition)
      if (emp.picture) fd.append('picture', emp.picture);
      return fd;
    }

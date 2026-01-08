@@ -10,8 +10,8 @@
     </div>
 
     <div class="name">
-      <div class="first">{{ emp.firstName }}</div>
-      <div class="last">{{ emp.lastName }}</div>
+      <div class="first">{{ emp.firstName }}  {{ emp.lastName }}</div>
+      <div class="position">{{ emp.jobPosition }}</div>
     </div>
 
     <span class="spacer"></span>
@@ -37,12 +37,12 @@
     }
   </div>
 
-  <img
+  <!-- <img
     class="photo"
     [src]="getEmployeeImageUrl()"
     (error)="onImageError($event)"
     alt="Employee picture"
-  />
+  /> -->
 
   <div class="info">
     <div class="row">

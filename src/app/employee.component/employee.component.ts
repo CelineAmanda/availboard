@@ -14,6 +14,7 @@ export interface newEmployeeData {
   phone: string;
   status: string;
   room: string;
+  jobPosition: string;
   picture: File | null;
 }
 
@@ -58,7 +59,7 @@ export class EmployeeComponent implements OnInit {
     const dialogRef = this.dialog.open<AddEmployeeComponent,{emplData: newEmployeeData, isNewEmployee: boolean},Employee>(
       AddEmployeeComponent,
       {
-        data: {emplData: {firstName:'',lastName:'',email:'',room:'',status:'',phone:'',picture:null},
+        data: {emplData: {firstName:'',lastName:'',email:'',room:'',status:'',phone:'',jobPosition:'', picture:null},
           isNewEmployee:true}
       });
 
@@ -89,7 +90,7 @@ export class EmployeeComponent implements OnInit {
       AddEmployeeComponent,
       {
         data: {
-          emplData: {firstName:empl.firstName,lastName:empl.lastName,email:empl.email,room:empl.room,status:empl.status,phone: empl.phone,picture:null},
+          emplData: {firstName:empl.firstName, lastName:empl.lastName, email:empl.email, room:empl.room, status:empl.status, phone: empl.phone,  jobPosition:empl.jobPosition, picture:null},
           isNewEmployee: false,
           emplId: empl.id
         }
