@@ -30,9 +30,6 @@
   background-image: url("/network.jpg");
   background-repeat: no-repeat;
   background-size: cover;
-
-
-
   overflow: auto;
   padding: clamp(14px, 1.4vw, 22px);
   z-index: 1;
