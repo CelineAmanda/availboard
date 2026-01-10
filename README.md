@@ -1,22 +1,92 @@
 # Availboard
 
-This project is the client side(frontend) of our Availboard app use to manage the availabilaty of the member of PERVASIVE SYSTEMS Research group in TWENTE UNIVERSITY.
+Availboard is a web application built with **Angular** that provides an employee availability board.  
+It allows users to authenticate and manage employee-related information through a modern, component-based interface.
 
-## Development 
-After you clone the project , install all the dependencies by running:
+The project is containerized using **Docker**, making it easy to run locally or deploy consistently across environments.
+
+---
+
+## 🚀 Features
+
+- User authentication 
+- Employee management
+  - Add employee
+  - Delete employee
+  - Display employee cards
+  - TV-board style overview
+- Modular Angular architecture
+- Custom theme styling
+- Dockerized setup for development and deployment
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend**: Angular
+- **Styling**: CSS / SCSS
+- **Backend / SSR**: Angular server-side rendering
+- **Containerization**: Docker & Docker Compose
+- **Package Manager**: npm
+
+---
+
+
+---
+
+## ⚙️ Prerequisites
+
+Make sure you have the following installed:
+
+- **Node.js** (>= 18 recommended)
+- **npm**
+- **Docker** (optional, for containerized setup)
+- **Docker Compose** (optional)
+- clone and install the backend: 
+```bash
+git clone https://gitlab.com/personal-project6012826/availboard_api
+```
+- clone this project :
+```bash
+git clone https://gitlab.com/personal-project6012826/availboord
+```
+---
+
+## ▶️ Running the Project Locally
+
+### 1️⃣ Install dependencies
+
 ```bash
 npm install
 ```
-
-To start a local development server, run:
-
+2️⃣ Start the development server
+```bash
+npm start
+```
+or 
 ```bash
 ng serve
 ```
+The application will be available at: http://localhost:4200
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🐳 Running with Docker
+Build and start containers 
+```bash
+docker compose up --build
+```
 
+To stop containers:
+```bash
+docker compose down
+```
 
-## Additional Resources
+## 📌 Notes
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- This project follows Angular best practices (component separation, routing, configuration files).
+- Static assets are served from the public/ directory.
+- Server-side files are included for SSR and production readiness.
+
+## 📄 License
+
+This project is developed as a personal project. You are free to explore, learn from, and adapt it.
+
