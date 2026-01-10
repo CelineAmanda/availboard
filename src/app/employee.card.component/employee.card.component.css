@@ -12,6 +12,7 @@
 
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
   position: relative;
+  min-width: 400px;
 }
 
 .employee-card::before {
@@ -62,23 +63,21 @@
 .name {
   min-width: 0;
 }
-
 .name .first {
-  font-size: 1.50vw;
+  font-size: 1.30rem;
   font-weight: 800;
   letter-spacing: -0.015em;
-  line-height: 1.15;
+  line-height: 1.2;
   color: var(--text);
 
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-
+  white-space: normal;
+  overflow: visible;
+  word-break: break-word;
 }
 
+
 .name .position {
-  margin-top: 2px;
+  margin-top: 0.5vw;
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--text);

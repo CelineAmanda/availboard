@@ -19,7 +19,7 @@ export class EmployeeTvBoard implements OnInit, OnDestroy {
   employees: Employee[] = [];
   totalElements = 0;
   pageIndex = 0;
-  pageSize = 2;
+  pageSize = 8;
 
   now = new Date();
   private timer?: number;
