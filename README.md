@@ -32,8 +32,6 @@ The project is containerized using **Docker**, making it easy to run locally or 
 ---
 
 
----
-
 ## ⚙️ Prerequisites
 
 Make sure you have the following installed:
@@ -79,13 +77,14 @@ To stop containers:
 ```bash
 docker compose down
 ```
-
+---
 ## 📌 Notes
 
 - This project follows Angular best practices (component separation, routing, configuration files).
 - Static assets are served from the public/ directory.
 - Server-side files are included for SSR and production readiness.
 
+---
 ## 📄 License
 
 This project is developed as a personal project. You are free to explore, learn from, and adapt it.
